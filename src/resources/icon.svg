@@ -1,18 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <title>Finance</title>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#10b981"/>
-      <stop offset="1" stop-color="#047857"/>
-    </linearGradient>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
       <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.22"/>
     </filter>
   </defs>
 
-  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#background)" filter="url(#shadow)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#ffffff" filter="url(#shadow)"/>
 
-  <rect x="262" y="540" width="120" height="224" rx="34" fill="#ffffff" fill-opacity="0.55"/>
-  <rect x="452" y="430" width="120" height="334" rx="34" fill="#ffffff" fill-opacity="0.8"/>
-  <rect x="642" y="288" width="120" height="476" rx="34" fill="#ffffff"/>
+  <rect x="292" y="262" width="400" height="200" rx="40" fill="#6ee7b7" transform="rotate(-7 492 362)"/>
+  <rect x="232" y="350" width="560" height="420" rx="76" fill="#10b981"/>
+  <path d="M596 486 H792 V634 H596 Q522 634 522 560 Q522 486 596 486 Z" fill="#047857"/>
+  <circle cx="602" cy="560" r="34" fill="#ffffff"/>
 </svg>
