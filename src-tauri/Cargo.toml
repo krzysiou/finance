@@ -1,0 +1,114 @@
+[package]
+name = "finance"
+version = "0.1.0"
+description = "Turn bank statements into a shared household budget"
+edition = "2021"
+publish = false
+
+[lib]
+name = "finance_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+test = false
+doctest = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+encoding_rs = "0.8"
+libc = "0.2.191"
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[[test]]
+name = "storage_paths"
+path = "../tests/backend/storage/paths.rs"
+
+[[test]]
+name = "storage_settings"
+path = "../tests/backend/storage/settings.rs"
+
+[[test]]
+name = "import_clean"
+path = "../tests/backend/import/clean.rs"
+
+[[test]]
+name = "import_amount"
+path = "../tests/backend/import/amount.rs"
+
+[[test]]
+name = "import_decode"
+path = "../tests/backend/import/decode.rs"
+
+[[test]]
+name = "import_mbank"
+path = "../tests/backend/import/mbank.rs"
+
+[[test]]
+name = "import_pekao"
+path = "../tests/backend/import/pekao.rs"
+
+[[test]]
+name = "ledger_categories"
+path = "../tests/backend/ledger/categories.rs"
+
+[[test]]
+name = "ledger_imports"
+path = "../tests/backend/ledger/imports.rs"
+
+[[test]]
+name = "ledger_transactions"
+path = "../tests/backend/ledger/transactions.rs"
+
+[[test]]
+name = "ledger_stats"
+path = "../tests/backend/ledger/stats.rs"
+
+[[test]]
+name = "ledger_export"
+path = "../tests/backend/ledger/export.rs"
+
+[[test]]
+name = "ledger_sheet"
+path = "../tests/backend/ledger/sheet.rs"
+
+[[test]]
+name = "ledger_sheet_import"
+path = "../tests/backend/ledger/sheet_import.rs"
+
+[[test]]
+name = "ledger_manual"
+path = "../tests/backend/ledger/manual.rs"
+
+[[test]]
+name = "share_folder"
+path = "../tests/backend/share/folder.rs"
+
+[[test]]
+name = "share_others"
+path = "../tests/backend/share/others.rs"
+
+[[test]]
+name = "share_view"
+path = "../tests/backend/share/view.rs"
+
+[[test]]
+name = "share_volume"
+path = "../tests/backend/share/volume.rs"
+
+[[test]]
+name = "share_sync"
+path = "../tests/backend/share/sync.rs"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true
